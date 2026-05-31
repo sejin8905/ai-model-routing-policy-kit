@@ -1,0 +1,50 @@
+{
+  "name": "ai-model-routing-policy-kit",
+  "version": "0.1.0",
+  "description": "Free TypeScript starter kit for local AI model routing policies, cost caps, risk reviews, and route reports.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ai-model-route-check": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "dev": "tsx examples/routing-demo.ts",
+    "demo:block": "tsx examples/block-demo.ts",
+    "demo:report": "tsx examples/report-demo.ts",
+    "cli:route": "tsx src/cli.ts examples/models.current.json --request examples/request.standard.json",
+    "cli:block": "tsx src/cli.ts examples/models.current.json --request examples/request.regulated.json",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "ai",
+    "model-routing",
+    "llm",
+    "cost-control",
+    "typescript",
+    "developer-tools",
+    "free"
+  ],
+  "author": "ArchiNode",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

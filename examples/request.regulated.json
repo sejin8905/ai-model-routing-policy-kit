@@ -1,0 +1,14 @@
+{
+  "taskType": "extraction",
+  "inputTokens": 5000,
+  "expectedOutputTokens": 500,
+  "environment": "production",
+  "userPlan": "enterprise",
+  "risk": "critical",
+  "dataSensitivity": "regulated",
+  "requiresJson": true,
+  "maxCostUsd": 0.05,
+  "traits": {
+    "customerRecord": "raw value should not appear in safe route summaries"
+  }
+}

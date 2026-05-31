@@ -1,0 +1,14 @@
+{
+  "taskType": "summarization",
+  "inputTokens": 2000,
+  "expectedOutputTokens": 400,
+  "environment": "production",
+  "userPlan": "pro",
+  "risk": "medium",
+  "dataSensitivity": "internal",
+  "requiresJson": true,
+  "maxCostUsd": 0.01,
+  "traits": {
+    "promptPreview": "this value should not appear in safe route summaries"
+  }
+}

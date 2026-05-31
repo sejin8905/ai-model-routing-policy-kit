@@ -1,0 +1,75 @@
+{
+  "policy": {
+    "allowedProvidersByPlan": {
+      "free": ["openai"],
+      "pro": ["openai", "anthropic", "local"],
+      "enterprise": ["openai", "anthropic", "local"]
+    },
+    "requireReviewForRisks": ["critical"],
+    "requireReviewForDataSensitivity": ["regulated"],
+    "maxEstimatedCostUsd": 0.25,
+    "preferLowestCost": true
+  },
+  "models": [
+    {
+      "id": "openai-fast-small",
+      "provider": "openai",
+      "model": "fast-small",
+      "description": "Low-cost model for simple AI tasks and routing demos.",
+      "owner": "ai-platform",
+      "enabled": true,
+      "environments": ["development", "staging", "production"],
+      "maxInputTokens": 16000,
+      "maxOutputTokens": 4000,
+      "inputCostPer1kTokensUsd": 0.0002,
+      "outputCostPer1kTokensUsd": 0.0006,
+      "expectedLatencyMs": 900,
+      "allowedDataSensitivity": ["public", "internal"],
+      "capabilities": {
+        "taskTypes": ["chat", "summarization", "classification", "extraction"],
+        "jsonMode": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "anthropic-reasoning-large",
+      "provider": "anthropic",
+      "model": "reasoning-large",
+      "description": "Higher-capability model for review-heavy AI requests.",
+      "owner": "ai-platform",
+      "enabled": true,
+      "environments": ["staging", "production"],
+      "maxInputTokens": 200000,
+      "maxOutputTokens": 8000,
+      "inputCostPer1kTokensUsd": 0.003,
+      "outputCostPer1kTokensUsd": 0.015,
+      "expectedLatencyMs": 2800,
+      "allowedDataSensitivity": ["public", "internal", "sensitive"],
+      "capabilities": {
+        "taskTypes": ["chat", "summarization", "classification", "extraction", "tool_call"],
+        "jsonMode": true,
+        "toolCalling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "local-regulated-safe",
+      "provider": "local",
+      "model": "regulated-safe",
+      "description": "Local controlled model for regulated-data routing demos.",
+      "owner": "security-platform",
+      "enabled": true,
+      "environments": ["production"],
+      "maxInputTokens": 32000,
+      "maxOutputTokens": 4000,
+      "inputCostPer1kTokensUsd": 0.001,
+      "outputCostPer1kTokensUsd": 0.002,
+      "expectedLatencyMs": 3500,
+      "allowedDataSensitivity": ["public", "internal", "sensitive", "regulated"],
+      "capabilities": {
+        "taskTypes": ["classification", "extraction"],
+        "jsonMode": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "id": "Bad Model",
+      "provider": "",
+      "model": "",
+      "description": "short",
+      "owner": "",
+      "enabled": true,
+      "maxInputTokens": 0,
+      "maxOutputTokens": -1,
+      "inputCostPer1kTokensUsd": -0.1,
+      "outputCostPer1kTokensUsd": -0.1,
+      "expectedLatencyMs": -100,
+      "allowedDataSensitivity": ["secret"]
+    },
+    {
+      "id": "Bad Model",
+      "provider": "unknown",
+      "model": "duplicate",
+      "description": "Duplicate model fixture for failure reporting.",
+      "owner": "ai-platform",
+      "enabled": true,
+      "maxInputTokens": 1000,
+      "maxOutputTokens": 1000,
+      "inputCostPer1kTokensUsd": 0,
+      "outputCostPer1kTokensUsd": 0
+    }
+  ]
+}
